@@ -1,0 +1,5 @@
+/build/
+/release-assets/
+/.verification/
+*.bin
+*.log

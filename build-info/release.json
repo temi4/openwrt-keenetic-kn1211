@@ -1,0 +1,76 @@
+{
+  "release": "v25.12.6-kn1211-r1",
+  "distribution": "OpenWrt",
+  "version": "25.12.6",
+  "source_commit": "64900e756efa667774214f9c6b17c113222e01f7",
+  "target": "ramips/mt76x8",
+  "supported_devices": [
+    "keenetic,kn-1211"
+  ],
+  "kernel": "6.12.112",
+  "ram_bytes": 67108864,
+  "flash_bytes": 33554432,
+  "primary_firmware_limit_bytes": 16121856,
+  "package_count": 140,
+  "images": [
+    {
+      "name": "openwrt-25.12.6-keenetic-kn1211-sysupgrade.bin",
+      "bytes": 5898513,
+      "sha256": "d5c1a909772830b7e3ba25ec2348891b9762050ea5378441538e4e4cc84bf78c"
+    },
+    {
+      "name": "openwrt-25.12.6-keenetic-kn1211-initramfs-kernel.bin",
+      "bytes": 5666963,
+      "sha256": "5b522eed697a602bb6386d5707cf08eadbe793b4ddd0c7fe1c012c962db22001"
+    }
+  ],
+  "image_checks": [
+    "uImage header CRC",
+    "uImage payload CRC",
+    "SHA256",
+    "Linux/MIPS/LZMA",
+    "load and entry 0x80000000",
+    "sysupgrade metadata and slot size"
+  ],
+  "hardware_evidence": [
+    "UART boot:64MiB RAM,SquashFS,procd,mt76 firmware initialization",
+    "LAN port1 link and bridge forwarding",
+    "first boot JFFS2 initialization complete around89seconds",
+    "owner reports healthy operation"
+  ],
+  "not_independently_tested": [
+    "end-to-end DHCP",
+    "WAN routing",
+    "WiFi client traffic",
+    "LuCI interaction",
+    "buttons",
+    "USB peripherals",
+    "initramfs bootloader procedure"
+  ],
+  "legacy_assets": [
+    {
+      "name": "KN-1211-OpenWrt-original.zip",
+      "original_name": "KN-1211-OpenWrt.zip",
+      "bytes": 4812743,
+      "sha256": "ac4b6ec66508857eb951d54e01e2621cf01220d29802cb0255e5707b75147b15",
+      "provenance": "Unmodified historical KN-1211 backup supplied by the repository owner; third-party installation material, not built by this project",
+      "source_guides": [
+        "https://telegra.ph/OpenWrt-for-Keenetic-KN-1211-01-18",
+        "https://telegra.ph/OpenWrt-for-Keenetic-KN-1210-10-20"
+      ],
+      "authenticity_scope": "Hash of preserved local copy, not an upstream signature or author authenticity attestation"
+    },
+    {
+      "name": "openwrt-19.07.7-keenetic-kn1211-sysupgrade.bin",
+      "original_name": "openwrt-19.07.7-labz-sysupgrade.bin",
+      "bytes": 4129564,
+      "sha256": "3a328a8c22e0f338b6c0e01f8ee0057f278753c75e36089e3114ae60e8ae84ff",
+      "provenance": "Unmodified historical KN-1211 backup supplied by the repository owner; third-party installation material, not built by this project",
+      "source_guides": [
+        "https://telegra.ph/OpenWrt-for-Keenetic-KN-1211-01-18",
+        "https://telegra.ph/OpenWrt-for-Keenetic-KN-1210-10-20"
+      ],
+      "authenticity_scope": "Hash of preserved local copy, not an upstream signature or author authenticity attestation"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+This repository contains a community device port for OpenWrt 25.12.6.
+
+The patch is based on the OpenWrt source tree at commit
+64900e756efa667774214f9c6b17c113222e01f7 and follows that tree's notices.
+OpenWrt COPYING identifies its overall source license as GPL-2.0-only.
+LICENSE is the GPL version 2 text copied from OpenWrt LICENSES/GPL-2.0.
+The new build script is GPL-2.0-only. The KN-1211 device tree retains its
+SPDX-License-Identifier: GPL-2.0-or-later OR MIT notice; individual source
+file notices continue to apply. Documentation and configuration added in
+this repository are provided under GPL-2.0-only.
+
+Firmware is an aggregate of components with their own licenses. This
+repository's LICENSE does not replace component license terms. The pinned
+source, feed references, configuration and package manifest identify the
+inputs used to build the release; consult each component's source notices.
+
+The original third-party KN-1211 installation bundle (including its Windows
+recovery utility) and the historical working 19.07.7 firmware are archived
+unmodified as release assets from the repository owner's existing backup.
+Their component licenses and notices remain applicable. The GPL text for
+this repository DOES NOT relicense the Windows executable or third-party
+archive contents. No author permissions, signatures, ownership or sign-off
+are asserted on behalf of the original authors or upstream contributors.
+Published hashes identify the retained copies, not upstream signatures.
+The retained initial-installation checklist is our own technical summary
+with links to its third-party sources; it is not a copy of the articles.
+
+PCB reference (linked, not copied):
+https://openwrt.org/_media/media/keenetic/kn-1211_pcb_uart.jpg
+Credit: temi4, CC BY-SA 4.0, as recorded for the OpenWrt wiki image.

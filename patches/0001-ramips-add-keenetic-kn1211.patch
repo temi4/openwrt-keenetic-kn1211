@@ -1,0 +1,260 @@
+diff --git a/target/linux/ramips/image/mt76x8.mk b/target/linux/ramips/image/mt76x8.mk
+index a079a21..0d60fcc 100644
+--- a/target/linux/ramips/image/mt76x8.mk
++++ b/target/linux/ramips/image/mt76x8.mk
+@@ -470,6 +470,16 @@ define Device/keenetic_kn-1112
+ endef
+ TARGET_DEVICES += keenetic_kn-1112
+ 
++define Device/keenetic_kn-1211
++  BLOCKSIZE := 64k
++  IMAGE_SIZE := 15744k
++  DEVICE_VENDOR := Keenetic
++  DEVICE_MODEL := 4G (KN-1211)
++  DEVICE_PACKAGES := kmod-usb2
++  SUPPORTED_DEVICES := keenetic,kn-1211
++endef
++TARGET_DEVICES += keenetic_kn-1211
++
+ define Device/keenetic_kn-1212
+   BLOCKSIZE := 64k
+   IMAGE_SIZE := 15073280
+diff --git a/target/linux/ramips/mt76x8/base-files/etc/board.d/01_leds b/target/linux/ramips/mt76x8/base-files/etc/board.d/01_leds
+index 8e4c85e..4b642a5 100644
+--- a/target/linux/ramips/mt76x8/base-files/etc/board.d/01_leds
++++ b/target/linux/ramips/mt76x8/base-files/etc/board.d/01_leds
+@@ -65,6 +65,7 @@ hiwifi,hc5761a)
+ 	ucidef_set_led_switch "wan" "WAN" "blue:wan" "switch0" "0x10"
+ 	;;
+ keenetic,kn-1112|\
++keenetic,kn-1211|\
+ keenetic,kn-1212|\
+ keenetic,kn-1221|\
+ keenetic,kn-1613|\
+diff --git a/target/linux/ramips/mt76x8/base-files/etc/board.d/02_network b/target/linux/ramips/mt76x8/base-files/etc/board.d/02_network
+index c25eb3d..474dfd0 100644
+--- a/target/linux/ramips/mt76x8/base-files/etc/board.d/02_network
++++ b/target/linux/ramips/mt76x8/base-files/etc/board.d/02_network
+@@ -130,6 +130,7 @@ ramips_setup_interfaces()
+ 	cudy,wr300-v1|\
+ 	hongdian,h8850-v20|\
+ 	keenetic,kn-1112|\
++	keenetic,kn-1211|\
+ 	keenetic,kn-1212|\
+ 	keenetic,kn-1613|\
+ 	keenetic,kn-1713|\
+diff --git a/target/linux/ramips/dts/mt7628an_keenetic_kn-1211.dts b/target/linux/ramips/dts/mt7628an_keenetic_kn-1211.dts
+new file mode 100644
+index 0000000..c9cfec9
+--- /dev/null
++++ b/target/linux/ramips/dts/mt7628an_keenetic_kn-1211.dts
+@@ -0,0 +1,209 @@
++// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
++#include "mt7628an.dtsi"
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/input.h>
++#include <dt-bindings/leds/common.h>
++
++/ {
++	compatible = "keenetic,kn-1211", "mediatek,mt7628an-soc";
++	model = "Keenetic 4G (KN-1211)";
++
++	memory@0 {
++		device_type = "memory";
++		reg = <0x0 0x4000000>;
++	};
++
++	aliases {
++		led-boot = &led_power;
++		led-failsafe = &led_power;
++		led-running = &led_power;
++		led-upgrade = &led_power;
++	};
++
++	chosen {
++		bootargs = "console=ttyS0,115200";
++	};
++
++	regulator-usb {
++		compatible = "regulator-fixed";
++		regulator-name = "USB-power";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		gpios = <&gpio 37 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++		regulator-always-on;
++	};
++
++	leds {
++		compatible = "gpio-leds";
++
++		led_power: power {
++			function = LED_FUNCTION_POWER;
++			color = <LED_COLOR_ID_GREEN>;
++			gpios = <&gpio 38 GPIO_ACTIVE_LOW>;
++		};
++
++		internet {
++			function = LED_FUNCTION_WAN;
++			color = <LED_COLOR_ID_GREEN>;
++			gpios = <&gpio 2 GPIO_ACTIVE_LOW>;
++		};
++
++		wifi {
++			function = LED_FUNCTION_WLAN;
++			color = <LED_COLOR_ID_GREEN>;
++			gpios = <&gpio 0 GPIO_ACTIVE_LOW>;
++			linux,default-trigger = "phy0tpt";
++		};
++	};
++
++
++	keys {
++		compatible = "gpio-keys";
++
++		fn {
++			label = "fn";
++			gpios = <&gpio 11 GPIO_ACTIVE_LOW>;
++			linux,code = <BTN_0>;
++		};
++
++		reset {
++			label = "restart";
++			gpios = <&gpio 5 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_RESTART>;
++		};
++
++		wps {
++			label = "wps";
++			gpios = <&gpio 4 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_WPS_BUTTON>;
++		};
++	};
++
++
++};
++
++&state_default {
++	gpio {
++		groups = "i2s", "i2c", "gpio", "refclk", "wdt", "wled_an";
++		function = "gpio";
++	};
++};
++
++&spi0 {
++	status = "okay";
++
++	flash@0 {
++		compatible = "jedec,spi-nor";
++		reg = <0>;
++		spi-max-frequency = <40000000>;
++
++		partitions: partitions {
++			compatible = "fixed-partitions";
++			#address-cells = <1>;
++			#size-cells = <1>;
++
++			partition@0 {
++				label = "u-boot";
++				reg = <0x0 0x30000>;
++				read-only;
++			};
++
++			partition@30000 {
++				label = "u-config";
++				reg = <0x30000 0x10000>;
++				read-only;
++			};
++
++			partition@40000 {
++				label = "factory";
++				reg = <0x40000 0x10000>;
++				read-only;
++
++				nvmem-layout {
++					compatible = "fixed-layout";
++					#address-cells = <1>;
++					#size-cells = <1>;
++					eeprom_factory_0: eeprom@0 {
++						reg = <0x0 0x400>;
++					};
++					macaddr_factory_28: macaddr@28 {
++						reg = <0x28 0x6>;
++					};
++				};
++			};
++
++			partition@50000 {
++				label = "firmware";
++				reg = <0x50000 0xf60000>;
++				compatible = "denx,uimage";
++			};
++
++			partition@fb0000 {
++				label = "config_1";
++				reg = <0xfb0000 0x40000>;
++				read-only;
++			};
++
++			partition@ff0000 {
++				label = "dump";
++				reg = <0xff0000 0x10000>;
++				read-only;
++			};
++
++			partition@1000000 {
++				label = "u-state";
++				reg = <0x1000000 0x30000>;
++				read-only;
++			};
++
++			partition@1030000 {
++				label = "u-config_res";
++				reg = <0x1030000 0x10000>;
++				read-only;
++			};
++
++			partition@1040000 {
++				label = "rf-eeprom_res";
++				reg = <0x1040000 0x10000>;
++				read-only;
++			};
++
++			partition@1050000 {
++				label = "firmware_2";
++				reg = <0x1050000 0xf60000>;
++				read-only;
++			};
++
++			partition@1fb0000 {
++				label = "config_2";
++				reg = <0x1fb0000 0x40000>;
++				read-only;
++			};
++
++			partition@1ff0000 {
++				label = "dump_2";
++				reg = <0x1ff0000 0x10000>;
++				read-only;
++			};
++		};
++	};
++};
++
++&ethernet {
++	nvmem-cells = <&macaddr_factory_28>;
++	nvmem-cell-names = "mac-address";
++};
++
++&esw {
++	mediatek,portmap = <0x3e>;
++};
++
++&wmac {
++	status = "okay";
++
++	nvmem-cells = <&eeprom_factory_0>;
++	nvmem-cell-names = "eeprom";
++};
++
