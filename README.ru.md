@@ -100,6 +100,10 @@ BUILD_JOBS=8 ./build.sh
 
 Результат: `build/openwrt/bin/targets/ramips/mt76x8/`. Имена, создаваемые OpenWrt, отличаются от сокращённых имён с версией в Release; байты распространяемых образов не изменены. Логи остаются в папке сборки. Точные сведения о сборке и версиях пакетов находятся в [build-info/](build-info/), входные конфигурации — в [config/](config/), патч — в [patches/](patches/). Побайтовое совпадение новой сборки на произвольном окружении не обещается.
 
+## Благодарность
+
+Если хотите поблагодарить автора, разместите на своём сайте ссылку на [jsprav.ru](https://jsprav.ru/).
+
 ## Ссылки и лицензии
 
 [Страница KN-1211](https://openwrt.org/toh/hwdata/keenetic/keenetic_kn-1211) · [Закреплённые исходники OpenWrt](https://github.com/openwrt/openwrt/tree/64900e756efa667774214f9c6b17c113222e01f7) · [Правила отправки патчей upstream](https://openwrt.org/submitting-patches)

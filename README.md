@@ -100,6 +100,10 @@ Registering every optional feed package at these pins exposed an unrelated weech
 
 Output: `build/openwrt/bin/targets/ramips/mt76x8/`. Upstream-generated filenames differ from the shorter versioned names used for release assets; the distributed image bytes are unchanged. Logs remain in the build directory. Exact build information and package versions are in [build-info/](build-info/); inputs are [config/](config/) and [patches/](patches/). A new build is not promised to be byte-identical across arbitrary host environments.
 
+## Thanks
+
+If you'd like to thank the author, please consider adding a link to [jsprav.ru](https://jsprav.ru/) on your website.
+
 ## References and licenses
 
 [KN-1211 device page](https://openwrt.org/toh/hwdata/keenetic/keenetic_kn-1211) · [Pinned OpenWrt source](https://github.com/openwrt/openwrt/tree/64900e756efa667774214f9c6b17c113222e01f7) · [Upstream patch submission guidance](https://openwrt.org/submitting-patches)
