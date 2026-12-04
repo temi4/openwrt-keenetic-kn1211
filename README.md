@@ -6,7 +6,7 @@ Community port of **OpenWrt 25.12.6 with LuCI**, specifically for **Keenetic 4G 
 
 ## Downloads
 
-[Release v25.12.6-kn1211-r1](https://github.com/temi4/openwrt-keenetic-kn1211/releases/tag/v25.12.6-kn1211-r1) is an initial prerelease. Download the files from its assets:
+[Release v25.12.6-kn1211-r1](https://github.com/temi4/openwrt-keenetic-kn1211/releases/tag/v25.12.6-kn1211-r1) is an initial community release. Download the files from its assets:
 
 | File | Purpose | Bytes |
 | --- | --- | ---: |

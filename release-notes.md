@@ -1,6 +1,6 @@
 ## English
 
-Initial **community prerelease** for **Keenetic 4G KN-1211 only**, based on OpenWrt **25.12.6**, Linux **6.12.112**, base networking + LuCI. MT7628 family, 64 MiB RAM, 32 MiB flash. Kernel reports MT7628AN; physical chip marking was not inspected. Not an official upstream KN-1211 image.
+Initial **community release** for **Keenetic 4G KN-1211 only**, based on OpenWrt **25.12.6**, Linux **6.12.112**, base networking + LuCI. MT7628 family, 64 MiB RAM, 32 MiB flash. Kernel reports MT7628AN; physical chip marking was not inspected. Not an official upstream KN-1211 image.
 
 - **GUI/installed OpenWrt upgrade:** `openwrt-25.12.6-keenetic-kn1211-sysupgrade.bin` (5,898,513 bytes).
 - **Temporary RAM boot only:** `openwrt-25.12.6-keenetic-kn1211-initramfs-kernel.bin` (5,666,963 bytes); bootloader procedure not tested. Do not select it in LuCI.
@@ -18,7 +18,7 @@ Full instructions and evidence: [README](https://github.com/temi4/openwrt-keenet
 
 ## Русский
 
-Первый **неофициальный предварительный выпуск только для Keenetic 4G KN-1211** на OpenWrt **25.12.6**, ядро **6.12.112**, базовая сеть + LuCI. Семейство MT7628, 64 МиБ RAM, 32 МиБ flash. Ядро определяет MT7628AN; физическую маркировку чипа не проверяли. Это не официальный upstream-образ KN-1211.
+Первый **неофициальный выпуск только для Keenetic 4G KN-1211** на OpenWrt **25.12.6**, ядро **6.12.112**, базовая сеть + LuCI. Семейство MT7628, 64 МиБ RAM, 32 МиБ flash. Ядро определяет MT7628AN; физическую маркировку чипа не проверяли. Это не официальный upstream-образ KN-1211.
 
 - **Обновление через GUI/из установленного OpenWrt:** `openwrt-25.12.6-keenetic-kn1211-sysupgrade.bin` (5 898 513 байт).
 - **Только временный запуск в RAM:** `openwrt-25.12.6-keenetic-kn1211-initramfs-kernel.bin` (5 666 963 байт); процедура загрузчика не проверена. Не выбирайте этот файл в LuCI.

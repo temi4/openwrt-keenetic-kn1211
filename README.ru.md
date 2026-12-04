@@ -6,7 +6,7 @@
 
 ## Скачать
 
-[Версия v25.12.6-kn1211-r1](https://github.com/temi4/openwrt-keenetic-kn1211/releases/tag/v25.12.6-kn1211-r1) — первоначальный предварительный выпуск. Файлы находятся в разделе Assets:
+[Версия v25.12.6-kn1211-r1](https://github.com/temi4/openwrt-keenetic-kn1211/releases/tag/v25.12.6-kn1211-r1) — первый неофициальный выпуск. Файлы находятся в разделе Assets:
 
 | Файл | Назначение | Байт |
 | --- | --- | ---: |
